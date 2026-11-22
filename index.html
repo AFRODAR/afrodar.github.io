@@ -190,6 +190,14 @@
         }
         .sector-card-body {
             padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .sector-card-text {
+            flex: 1;
+            min-width: 0;
         }
         .sector-card-body h3 {
             color: var(--navy);
@@ -203,6 +211,16 @@
             font-size: 13px;
             line-height: 1.7;
             margin: 0;
+        }
+        .sector-arrow {
+            color: var(--gold);
+            font-size: 18px;
+            line-height: 1;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+        .sector-card-trigger[aria-expanded="true"] .sector-arrow {
+            transform: rotate(180deg);
         }
         .sector-details-panel {
             padding: 14px 18px 18px;
@@ -247,6 +265,9 @@
             }
             .sector-card-body p {
                 font-size: 12px;
+            }
+            .sector-arrow {
+                font-size: 16px;
             }
             .sector-details-panel {
                 padding: 12px 14px 16px;
@@ -349,8 +370,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-1">
                         <img src="engineering.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="1. قطاع الهندسة والإنشاءات والمقاولات" data-en="1. Engineering, Construction & Contracting">1. قطاع الهندسة والإنشاءات والمقاولات</h3>
-                            <p data-ar="الأعمال المدنية والإنشائية والطرق والبنية التحتية ومشاريع EPC." data-en="Civil, structural, roads, infrastructure, and integrated EPC projects.">الأعمال المدنية والإنشائية والطرق والبنية التحتية ومشاريع EPC.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="1. قطاع الهندسة والإنشاءات والمقاولات" data-en="1. Engineering, Construction & Contracting">1. قطاع الهندسة والإنشاءات والمقاولات</h3>
+                                <p data-ar="الأعمال المدنية والإنشائية والطرق والبنية التحتية ومشاريع EPC." data-en="Civil, structural, roads, infrastructure, and integrated EPC projects.">الأعمال المدنية والإنشائية والطرق والبنية التحتية ومشاريع EPC.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-1" hidden>
@@ -370,8 +394,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-2">
                         <img src="tech.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="2. قطاع الاتصالات والبنية التحتية الرقمية" data-en="2. Telecommunications & Digital Infrastructure">2. قطاع الاتصالات والبنية التحتية الرقمية</h3>
-                            <p data-ar="شبكات الاتصالات والألياف الضوئية FTTx والمايكروويف والأبراج." data-en="Telecom networks, FTTx fiber optics, microwave systems, and towers.">شبكات الاتصالات والألياف الضوئية FTTx والمايكروويف والأبراج.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="2. قطاع الاتصالات والبنية التحتية الرقمية" data-en="2. Telecommunications & Digital Infrastructure">2. قطاع الاتصالات والبنية التحتية الرقمية</h3>
+                                <p data-ar="شبكات الاتصالات والألياف الضوئية FTTx والمايكروويف والأبراج." data-en="Telecom networks, FTTx fiber optics, microwave systems, and towers.">شبكات الاتصالات والألياف الضوئية FTTx والمايكروويف والأبراج.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-2" hidden>
@@ -392,8 +419,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-3">
                         <img src="energy.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="3. قطاع الطاقة والطاقة المتجددة" data-en="3. Energy & Renewable Energy">3. قطاع الطاقة والطاقة المتجددة</h3>
-                            <p data-ar="الطاقة الشمسية والهجينة ومولدات الديزل وحلول الضخ والصيانة." data-en="Solar, hybrid systems, diesel generators, solar pumping, and O&M.">الطاقة الشمسية والهجينة ومولدات الديزل وحلول الضخ والصيانة.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="3. قطاع الطاقة والطاقة المتجددة" data-en="3. Energy & Renewable Energy">3. قطاع الطاقة والطاقة المتجددة</h3>
+                                <p data-ar="الطاقة الشمسية والهجينة ومولدات الديزل وحلول الضخ والصيانة." data-en="Solar, hybrid systems, diesel generators, solar pumping, and O&M.">الطاقة الشمسية والهجينة ومولدات الديزل وحلول الضخ والصيانة.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-3" hidden>
@@ -414,8 +444,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-4">
                         <img src="oil.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="4. قطاع النفط والغاز وخدمات الآبار" data-en="4. Oil, Gas & Well Services">4. قطاع النفط والغاز وخدمات الآبار</h3>
-                            <p data-ar="خدمات الآبار، Wireline، الحفر الموجه، اختبار الآبار، والمعدات." data-en="Well services, wireline, directional drilling, well testing, and equipment.">خدمات الآبار، Wireline، الحفر الموجه، اختبار الآبار، والمعدات.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="4. قطاع النفط والغاز وخدمات الآبار" data-en="4. Oil, Gas & Well Services">4. قطاع النفط والغاز وخدمات الآبار</h3>
+                                <p data-ar="خدمات الآبار، Wireline، الحفر الموجه، اختبار الآبار، والمعدات." data-en="Well services, wireline, directional drilling, well testing, and equipment.">خدمات الآبار، Wireline، الحفر الموجه، اختبار الآبار، والمعدات.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-4" hidden>
@@ -439,8 +472,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-5">
                         <img src="mining.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="5. قطاع التعدين والموارد المعدنية" data-en="5. Mining & Mineral Resources">5. قطاع التعدين والموارد المعدنية</h3>
-                            <p data-ar="الاستكشاف الجيولوجي والمسوحات ومعالجة الخامات وشراكات الذهب." data-en="Geological exploration, geophysical surveys, ore processing, and gold partnerships.">الاستكشاف الجيولوجي والمسوحات ومعالجة الخامات وشراكات الذهب.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="5. قطاع التعدين والموارد المعدنية" data-en="5. Mining & Mineral Resources">5. قطاع التعدين والموارد المعدنية</h3>
+                                <p data-ar="الاستكشاف الجيولوجي والمسوحات ومعالجة الخامات وشراكات الذهب." data-en="Geological exploration, geophysical surveys, ore processing, and gold partnerships.">الاستكشاف الجيولوجي والمسوحات ومعالجة الخامات وشراكات الذهب.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-5" hidden>
@@ -461,8 +497,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-6">
                         <img src="it.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="6. قطاع تقنية المعلومات والتحول الرقمي" data-en="6. IT & Digital Transformation">6. قطاع تقنية المعلومات والتحول الرقمي</h3>
-                            <p data-ar="تطوير المواقع والتطبيقات والشبكات والأمن والحلول السحابية والذكاء الاصطناعي." data-en="Web/app development, networks, security, cloud solutions, AI, and automation.">تطوير المواقع والتطبيقات والشبكات والأمن والحلول السحابية والذكاء الاصطناعي.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="6. قطاع تقنية المعلومات والتحول الرقمي" data-en="6. IT & Digital Transformation">6. قطاع تقنية المعلومات والتحول الرقمي</h3>
+                                <p data-ar="تطوير المواقع والتطبيقات والشبكات والأمن والحلول السحابية والذكاء الاصطناعي." data-en="Web/app development, networks, security, cloud solutions, AI, and automation.">تطوير المواقع والتطبيقات والشبكات والأمن والحلول السحابية والذكاء الاصطناعي.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-6" hidden>
@@ -750,8 +789,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-7">
                         <img src="hse.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="7. قطاع الصحة والسلامة المهنية والبيئة HSE" data-en="7. Health, Safety & Environment (HSE)">7. قطاع الصحة والسلامة المهنية والبيئة HSE</h3>
-                            <p data-ar="السلامة المهنية والصناعية وإدارة البيئة وتقييم المخاطر وأنظمة HSE." data-en="Occupational and industrial safety, environmental management, risk assessment, and HSE systems.">السلامة المهنية والصناعية وإدارة البيئة وتقييم المخاطر وأنظمة HSE.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="7. قطاع الصحة والسلامة المهنية والبيئة HSE" data-en="7. Health, Safety & Environment (HSE)">7. قطاع الصحة والسلامة المهنية والبيئة HSE</h3>
+                                <p data-ar="السلامة المهنية والصناعية وإدارة البيئة وتقييم المخاطر وأنظمة HSE." data-en="Occupational and industrial safety, environmental management, risk assessment, and HSE systems.">السلامة المهنية والصناعية وإدارة البيئة وتقييم المخاطر وأنظمة HSE.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-7" hidden>
@@ -773,8 +815,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-8">
                         <img src="agriculture.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="8. قطاع الزراعة والثروة الحيوانية والمشروعات الإنتاجية" data-en="8. Agriculture, Livestock & Productive Projects">8. قطاع الزراعة والثروة الحيوانية والمشروعات الإنتاجية</h3>
-                            <p data-ar="المشروعات الزراعية وحلول الري والأعلاف والاستزراع السمكي والتصنيع الغذائي." data-en="Agricultural projects, irrigation, feed production, aquaculture, and food processing.">المشروعات الزراعية وحلول الري والأعلاف والاستزراع السمكي والتصنيع الغذائي.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="8. قطاع الزراعة والثروة الحيوانية والمشروعات الإنتاجية" data-en="8. Agriculture, Livestock & Productive Projects">8. قطاع الزراعة والثروة الحيوانية والمشروعات الإنتاجية</h3>
+                                <p data-ar="المشروعات الزراعية وحلول الري والأعلاف والاستزراع السمكي والتصنيع الغذائي." data-en="Agricultural projects, irrigation, feed production, aquaculture, and food processing.">المشروعات الزراعية وحلول الري والأعلاف والاستزراع السمكي والتصنيع الغذائي.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-8" hidden>
@@ -795,8 +840,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-9">
                         <img src="trade.jpeg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="9. قطاع التجارة والتوريد والخدمات اللوجستية" data-en="9. Trade, Supply & Logistics Services">9. قطاع التجارة والتوريد والخدمات اللوجستية</h3>
-                            <p data-ar="الاستيراد والتصدير والتوريد وسلاسل الإمداد والخدمات اللوجستية والوكالات." data-en="Import/export, supply, supply chain management, logistics, and commercial agencies.">الاستيراد والتصدير والتوريد وسلاسل الإمداد والخدمات اللوجستية والوكالات.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="9. قطاع التجارة والتوريد والخدمات اللوجستية" data-en="9. Trade, Supply & Logistics Services">9. قطاع التجارة والتوريد والخدمات اللوجستية</h3>
+                                <p data-ar="الاستيراد والتصدير والتوريد وسلاسل الإمداد والخدمات اللوجستية والوكالات." data-en="Import/export, supply, supply chain management, logistics, and commercial agencies.">الاستيراد والتصدير والتوريد وسلاسل الإمداد والخدمات اللوجستية والوكالات.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-9" hidden>
@@ -818,8 +866,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-10">
                         <img src="finance.jpeg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="10. قطاع الخدمات المالية وترتيب تمويل المشاريع" data-en="10. Financial Services & Project Finance Structuring">10. قطاع الخدمات المالية وترتيب تمويل المشاريع</h3>
-                            <p data-ar="ترتيب تمويل المشاريع وهيكلة المعاملات والتمويل التجاري والشراكات." data-en="Project financing arrangement, deal structuring, trade finance, and partnerships.">ترتيب تمويل المشاريع وهيكلة المعاملات والتمويل التجاري والشراكات.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="10. قطاع الخدمات المالية وترتيب تمويل المشاريع" data-en="10. Financial Services & Project Finance Structuring">10. قطاع الخدمات المالية وترتيب تمويل المشاريع</h3>
+                                <p data-ar="ترتيب تمويل المشاريع وهيكلة المعاملات والتمويل التجاري والشراكات." data-en="Project financing arrangement, deal structuring, trade finance, and partnerships.">ترتيب تمويل المشاريع وهيكلة المعاملات والتمويل التجاري والشراكات.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-10" hidden>
@@ -839,8 +890,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-11">
                         <img src="training.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="11. قطاع التدريب والتطوير المهني" data-en="11. Training & Professional Development">11. قطاع التدريب والتطوير المهني</h3>
-                            <p data-ar="التدريب الفني والهندسي والاتصالات وHSE والإدارة والتحول الرقمي." data-en="Technical, engineering, telecom, HSE, management, and digital transformation training.">التدريب الفني والهندسي والاتصالات وHSE والإدارة والتحول الرقمي.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="11. قطاع التدريب والتطوير المهني" data-en="11. Training & Professional Development">11. قطاع التدريب والتطوير المهني</h3>
+                                <p data-ar="التدريب الفني والهندسي والاتصالات وHSE والإدارة والتحول الرقمي." data-en="Technical, engineering, telecom, HSE, management, and digital transformation training.">التدريب الفني والهندسي والاتصالات وHSE والإدارة والتحول الرقمي.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-11" hidden>
@@ -861,8 +915,11 @@
                     <button class="sector-card-trigger" type="button" aria-expanded="false" aria-controls="sector-detail-12">
                         <img src="investment.jpg" alt="">
                         <div class="sector-card-body">
-                            <h3 data-ar="12. قطاع الاستثمار وتطوير الأعمال" data-en="12. Investment & Business Development">12. قطاع الاستثمار وتطوير الأعمال</h3>
-                            <p data-ar="تطوير المشاريع ودراسات الجدوى والمشاريع المشتركة ودخول الأسواق." data-en="Project development, feasibility studies, joint ventures, and market expansion.">تطوير المشاريع ودراسات الجدوى والمشاريع المشتركة ودخول الأسواق.</p>
+                            <div class="sector-card-text">
+                                <h3 data-ar="12. قطاع الاستثمار وتطوير الأعمال" data-en="12. Investment & Business Development">12. قطاع الاستثمار وتطوير الأعمال</h3>
+                                <p data-ar="تطوير المشاريع ودراسات الجدوى والمشاريع المشتركة ودخول الأسواق." data-en="Project development, feasibility studies, joint ventures, and market expansion.">تطوير المشاريع ودراسات الجدوى والمشاريع المشتركة ودخول الأسواق.</p>
+                            </div>
+                            <span class="sector-arrow" aria-hidden="true">⌄</span>
                         </div>
                     </button>
                     <div class="sector-details-panel" id="sector-detail-12" hidden>
